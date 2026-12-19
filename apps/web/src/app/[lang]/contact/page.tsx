@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   const { lang } = await params;
   return {
     title: lang === "ne" ? "सम्पर्क" : "Contact",
-    description: `Contact Nepal Online Sewa at ${siteSettings.address.en}. Phone and WhatsApp ${siteSettings.phoneDisplay}.`,
+    description: `Contact Nepal Online Sewa at ${siteSettings.address.en}. Phone ${siteSettings.phoneDisplay}, WhatsApp ${siteSettings.whatsappDisplay}.`,
     alternates: { canonical: lang === "ne" ? "/ne/contact" : "/contact", languages: { en: "/contact", ne: "/ne/contact" } },
   };
 }
@@ -20,43 +20,28 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const s = siteSettings;
   const rows = [
     { icon: "phone", label: d.contact.phone, value: s.phoneDisplay, href: `tel:${s.phoneE164}` },
-    { icon: "mail", label: d.contact.email, value: s.email, href: `mailto:${s.email}` },
-    { icon: "pin", label: d.contact.address, value: s.address[lang], href: s.mapsUrl },
-    { icon: "clock", label: d.contact.hours, value: s.businessHours[lang] },
+    { icon: "chat", label: d.contact.whatsapp, value: s.whatsappDisplay, href: whatsappLink() },
+    { icon: "pin", label: d.contact.address, value: s.address[lang] },
   ];
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <h1 className="font-display text-4xl font-bold text-navy-800">{d.contact.title}</h1>
       <p className="mt-3 max-w-2xl text-muted">{d.contact.intro}</p>
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
-        <div>
-          <dl className="space-y-5">
-            {rows.map((r) => (
-              <div key={r.label} className="flex gap-4">
-                <span className="rounded-xl bg-purple-100 p-3 text-purple-600"><Icon name={r.icon} /></span>
-                <div>
-                  <dt className="text-sm font-semibold text-navy-800">{r.label}</dt>
-                  <dd className="text-muted">{r.href ? <a href={r.href} className="hover:text-purple-600" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{r.value}</a> : r.value}</dd>
-                </div>
+      <div className="mt-10 max-w-2xl">
+        <dl className="space-y-5">
+          {rows.map((r) => (
+            <div key={r.label} className="flex gap-4">
+              <span className="rounded-xl bg-purple-100 p-3 text-purple-600"><Icon name={r.icon} /></span>
+              <div>
+                <dt className="text-sm font-semibold text-navy-800">{r.label}</dt>
+                <dd className="text-muted">{r.href ? <a href={r.href} className="hover:text-purple-600" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{r.value}</a> : r.value}</dd>
               </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-semibold text-white hover:bg-[#1da851]"><WhatsAppGlyph /> {d.cta.whatsapp}</a>
-            <a href={`mailto:${s.email}`} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 font-semibold text-navy-800 hover:border-purple-600"><Icon name="mail" /> {d.cta.email}</a>
-          </div>
-          <h2 className="mt-12 font-display text-xl font-semibold text-navy-800">{d.contact.directions}</h2>
-          <ul className="mt-4 space-y-2 text-muted">
-            {[...s.officeFeatures[lang], ...s.directions[lang]].map((x) => <li key={x} className="flex gap-2"><Icon name="check" className="mt-0.5 h-5 w-5 text-purple-600" />{x}</li>)}
-          </ul>
-        </div>
-        <div>
-          <h2 className="sr-only">{d.contact.office}</h2>
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200">
-            <iframe title={d.contact.office} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              src={`https://www.google.com/maps?q=${encodeURIComponent("Bharatpur-10, Chitwan, Nepal")}&output=embed`} />
-          </div>
-          <a href={s.mapsUrl} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-purple-600">{d.cta.maps} <Icon name="arrow" className="h-4 w-4" /></a>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-semibold text-white hover:bg-[#1da851]"><WhatsAppGlyph /> {d.cta.whatsapp}</a>
+          <a href={`tel:${s.phoneE164}`} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 font-semibold text-navy-800 hover:border-purple-600"><Icon name="phone" /> {d.cta.call}</a>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
   "nav": { "home": "Home", "services": "Services", "about": "About", "contact": "Contact", "menu": "Menu", "language": "नेपाली" },
-  "cta": { "explore": "Explore Services", "whatsapp": "WhatsApp Us", "getService": "Get this service", "details": "View details", "call": "Call us", "email": "Email us", "maps": "Open in Google Maps" },
+  "cta": { "explore": "Explore Services", "whatsapp": "WhatsApp Us", "getService": "Get this service", "details": "View details", "call": "Call us" },
   "home": {
     "heroTitle": "Trusted Digital Service Platform in Nepal",
     "heroText": "Streamline your official documentation, visa processing, and government services with our reliable digital platform. Fast, secure, and convenient solutions from anywhere.",
@@ -39,12 +39,10 @@
   "contact": {
     "title": "Contact us",
     "intro": "Get in touch with our team for any inquiries or assistance with our services.",
-    "phone": "Phone / WhatsApp",
-    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
     "address": "Address",
-    "hours": "Business hours",
     "office": "Our office",
-    "directions": "How to reach us",
     "follow": "Follow us"
   },
   "about": {

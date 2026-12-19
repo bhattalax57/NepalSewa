@@ -99,7 +99,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-purple-600 to-magenta-500 p-8 text-white md:flex-row md:items-center md:p-12">
           <div>
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{d.contact.title}</h2>
-            <p className="mt-2 text-purple-100">{siteSettings.phoneDisplay} · {siteSettings.email}</p>
+            <p className="mt-2 text-purple-100">{d.contact.phone} {siteSettings.phoneDisplay} · {d.contact.whatsapp} {siteSettings.whatsappDisplay}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href={whatsappLink()} target="_blank" rel="noopener" className="rounded-xl bg-white px-6 py-3 font-semibold text-navy-800">{d.cta.whatsapp}</a>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteSettings } from "@/content/settings";
+import { siteSettings, whatsappLink } from "@/content/settings";
 import type { Locale } from "@/content/catalogue";
 import { Logo } from "./Logo";
 
@@ -16,8 +16,8 @@ export function Footer({ lang, quick, top, labels }: { lang: Locale; quick: L[];
           <p className="mt-4 max-w-md text-sm">{s.marketingTagline}</p>
           <address className="mt-4 space-y-1 text-sm not-italic">
             <div>{s.address[lang]}</div>
-            <div><a className="hover:text-white" href={`tel:${s.phoneE164}`}>{s.phoneDisplay}</a></div>
-            <div><a className="hover:text-white" href={`mailto:${s.email}`}>{s.email}</a></div>
+            <div><a className="hover:text-white" href={`tel:${s.phoneE164}`}>{lang === "ne" ? "फोन" : "Phone"} {s.phoneDisplay}</a></div>
+            <div><a className="hover:text-white" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp {s.whatsappDisplay}</a></div>
           </address>
         </div>
         <nav aria-label={labels.quick}>
