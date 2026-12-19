@@ -1,19 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nepalonlinesewa-web",
+  // Cloudflare account ID (not a secret).
+  "account_id": "b9877d1ab93afec51a3cc69119d3f7c2",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // IDs are filled in after `wrangler d1 create` / `wrangler kv namespace create`.
-  "d1_databases": [
-    { "binding": "DB", "database_name": "nepalonlinesewa", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "drizzle" }
-  ],
-  "r2_buckets": [
-    { "binding": "MEDIA", "bucket_name": "nos-media" },
-    { "binding": "DOCUMENTS", "bucket_name": "nos-documents" }
-  ],
-  "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_KV_ID" }],
+  // Served on the workers.dev preview URL only. The custom domain
+  // www.nepalonlinesewa.com.np is attached later, after owner sign-off.
+  "workers_dev": true,
+  "preview_urls": true,
   "vars": { "SITE_URL": "https://www.nepalonlinesewa.com.np" }
+  // D1 (DB), KV (CACHE) and R2 (MEDIA, DOCUMENTS) bindings are added with the
+  // admin panel and customer portal, which are the first features that use them.
+  // See README "First deployment" for creating them.
 }
