@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nepalonlinesewa-web",
+  // Cloudflare account ID (not a secret).
+  "account_id": "b9877d1ab93afec51a3cc69119d3f7c2",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
