@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Brand palette sampled from the official logo (purple, magenta, cyan, navy). */
+@theme {
+  --color-navy-950: #13122e;
+  --color-navy-900: #1d1c45;
+  --color-navy-800: #27265a;
+  --color-navy-700: #36357a;
+  --color-purple-700: #5a0884;
+  --color-purple-600: #6a0a99;
+  --color-purple-100: #f1e6f8;
+  --color-magenta-600: #b02a78;
+  --color-magenta-500: #c8378a;
+  --color-magenta-100: #fbe8f2;
+  --color-cyan-400: #5fd0d4;
+  --color-cyan-100: #e3f7f8;
+  --color-ink: #1f2133;
+  --color-muted: #555a70;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { color: var(--color-ink); background: #fff; }
+:focus-visible { outline: 3px solid var(--color-cyan-400); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

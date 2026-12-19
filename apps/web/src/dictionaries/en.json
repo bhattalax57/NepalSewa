@@ -1,0 +1,55 @@
+{
+  "nav": { "home": "Home", "services": "Services", "about": "About", "contact": "Contact", "menu": "Menu", "language": "नेपाली" },
+  "cta": { "explore": "Explore Services", "whatsapp": "WhatsApp Us", "getService": "Get this service", "details": "View details", "call": "Call us", "email": "Email us", "maps": "Open in Google Maps" },
+  "home": {
+    "heroTitle": "Trusted Digital Service Platform in Nepal",
+    "heroText": "Streamline your official documentation, visa processing, and government services with our reliable digital platform. Fast, secure, and convenient solutions from anywhere.",
+    "categoriesTitle": "Service categories",
+    "featuredTitle": "Popular services",
+    "featuredText": "Comprehensive online services for all your documentation and official needs in Nepal.",
+    "howTitle": "How it works",
+    "how": [
+      { "title": "Tell us what you need", "text": "Message us on WhatsApp, call, or visit the office in Bharatpur." },
+      { "title": "Share your documents", "text": "We confirm the exact documents and costs for your case before we start." },
+      { "title": "We process it", "text": "Our team prepares and submits your application and keeps you updated." },
+      { "title": "Receive the result", "text": "Collect your document at the office or receive it digitally where possible." }
+    ],
+    "whyTitle": "Why choose Nepal Online Sewa",
+    "why": [
+      { "title": "One place for many services", "text": "Government, visa, CV and travel paperwork handled by one team." },
+      { "title": "Clear costs", "text": "Government fees and our service charge are shown separately." },
+      { "title": "Local office", "text": "Visit us at Bharatpur-10, Chitwan, or work with us remotely." },
+      { "title": "Bilingual help", "text": "Support in Nepali and English." }
+    ],
+    "videoTitle": "Platform introduction",
+    "videoText": "Watch how Nepal Online Sewa simplifies digital services in Nepal."
+  },
+  "services": {
+    "title": "Our services",
+    "intro": "Browse our services by category. Prices and document lists are confirmed for your case before we begin.",
+    "category": "Category",
+    "documents": "Required documents",
+    "documentsPending": "We will confirm the exact document list for your case on WhatsApp or by phone.",
+    "pricing": "Cost",
+    "priceOnRequest": "Price on request. We confirm government fees and our service charge before starting.",
+    "process": "How we handle it",
+    "related": "Related services",
+    "processingTime": "Estimated processing time"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Get in touch with our team for any inquiries or assistance with our services.",
+    "phone": "Phone / WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Business hours",
+    "office": "Our office",
+    "directions": "How to reach us",
+    "follow": "Follow us"
+  },
+  "about": {
+    "title": "About Nepal Online Sewa",
+    "intro": "Nepal Online Sewa Pvt. Ltd. is a digital service platform based in Bharatpur, Chitwan, helping people with official documentation, visa processing, career documents and government services."
+  },
+  "footer": { "quick": "Quick links", "top": "Top services", "rights": "All rights reserved." }
+}
