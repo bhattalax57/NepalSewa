@@ -27,14 +27,8 @@ const timestamps = {
   updatedAt: integer("updated_at").notNull().default(now),
 };
 
-export const ROLES = [
-  "super_admin",
-  "admin",
-  "content_editor",
-  "service_manager",
-  "support",
-  "customer",
-] as const;
+/** Staff roles from the owner's admin brief, plus `customer` for the future portal. */
+export const ROLES = ["super_admin", "admin", "content_manager", "staff", "customer"] as const;
 export type Role = (typeof ROLES)[number];
 
 export const PUBLISH_STATUS = ["draft", "scheduled", "published", "archived"] as const;
@@ -82,6 +76,29 @@ export const sessions = sqliteTable(
     createdAt: integer("created_at").notNull().default(now),
   },
   (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** Per-role permission overrides. Super Admin always has every permission. */
+export const rolePermissions = sqliteTable(
+  "role_permissions",
+  {
+    role: text("role", { enum: ROLES }).notNull(),
+    permission: text("permission").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.role, t.permission] })],
+);
+
+/** Failed/successful login attempts for rate limiting. Keys are SHA-256 hashes, never raw IPs or emails. */
+export const loginAttempts = sqliteTable(
+  "login_attempts",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    emailHash: text("email_hash").notNull(),
+    ipHash: text("ip_hash").notNull(),
+    success: integer("success", { mode: "boolean" }).notNull(),
+    createdAt: integer("created_at").notNull().default(now),
+  },
+  (t) => [index("login_attempts_email_idx").on(t.emailHash, t.createdAt), index("login_attempts_ip_idx").on(t.ipHash, t.createdAt)],
 );
 
 export const passwordResets = sqliteTable("password_resets", {
