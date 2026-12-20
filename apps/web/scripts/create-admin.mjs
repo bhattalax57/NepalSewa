@@ -13,6 +13,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true]] : acc), []),
@@ -63,7 +64,9 @@ const dir = mkdtempSync(path.join(tmpdir(), "nos-admin-"));
 const file = path.join(dir, "admin.sql");
 try {
   writeFileSync(file, sql, { mode: 0o600 });
-  execFileSync("npx", ["wrangler", "d1", "execute", "nepalonlinesewa", target, "--file", file, "--yes"], { stdio: "inherit" });
+  // Run Wrangler through Node directly: works the same on Windows, macOS and Linux, with no shell.
+  const wrangler = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "node_modules", "wrangler", "bin", "wrangler.js");
+  execFileSync(process.execPath, [wrangler, "d1", "execute", "nepalonlinesewa", target, "--file", file, "--yes"], { stdio: "inherit" });
   console.log(`Admin ${email} (${role}) saved ${target === "--remote" ? "to the live database" : "locally"}.`);
 } finally {
   rmSync(dir, { recursive: true, force: true });

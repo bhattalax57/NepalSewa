@@ -1,0 +1,33 @@
+NEPAL ONLINE SEWA - RUN THE WEBSITE ON YOUR COMPUTER (localhost)
+=================================================================
+
+1. Install Node.js LTS (version 22) from https://nodejs.org  (only once)
+2. Unzip this folder (right-click > Extract All). Do not run it from inside the zip.
+3. Double-click START-WEBSITE.bat
+   - First time: it installs packages (a few minutes, needs internet),
+     then asks for an email, your name and a password (min 12 characters)
+     for the admin panel. The password does not show while you type.
+4. The browser opens http://localhost:3000 . Keep the black window open.
+
+   Website       http://localhost:3000
+   Order         http://localhost:3000/order
+   Track order   http://localhost:3000/track-order
+   Admin panel   http://localhost:3000/admin
+
+Next time: just double-click START-WEBSITE.bat again. Orders you create stay saved
+in apps\web\.wrangler (the local database on this computer only).
+
+If Windows shows "Windows protected your PC": click More info > Run anyway.
+If port 3000 is busy, close other programs using it and try again.
+
+-----------------------------------------------------------------
+नेपाली
+1. https://nodejs.org बाट Node.js LTS (२२) इन्स्टल गर्नुहोस् (एक पटक मात्र)।
+2. zip फोल्डर Extract गर्नुहोस् (Right-click > Extract All)।
+3. START-WEBSITE.bat मा डबल-क्लिक गर्नुहोस्। पहिलो पटक प्याकेज इन्स्टल हुन्छ
+   र एडमिनका लागि इमेल, नाम र पासवर्ड (कम्तीमा १२ अक्षर) सोध्छ।
+4. ब्राउजरमा http://localhost:3000 खुल्छ। कालो विन्डो बन्द नगर्नुहोस्।
+   एडमिन प्यानल: http://localhost:3000/admin
+
+This copy runs only on your computer. To publish online, follow
+apps\web\docs\ORDER-TRACKING.md (Deploy section).
