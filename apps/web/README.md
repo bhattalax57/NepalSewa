@@ -3,6 +3,9 @@
 Next.js 16 (App Router, TypeScript, Tailwind CSS 4) deployed to Cloudflare Workers with the
 OpenNext adapter. Data: Cloudflare D1 (Drizzle ORM), files: R2, cache/sessions: KV.
 
+**Order tracking** (customer orders, `/track-order`, `/admin`): see [docs/ORDER-TRACKING.md](docs/ORDER-TRACKING.md)
+for how it works, security, and deployment.
+
 Planning documents (audit, architecture, schema, roadmap, costs) live in the project doc
 "Nepal Online Sewa: Phase 1 audit and architecture".
 
@@ -19,6 +22,7 @@ Planning documents (audit, architecture, schema, roadmap, costs) live in the pro
 | `npm run cf:deploy` | Deploy to Cloudflare (needs `CLOUDFLARE_API_TOKEN`) |
 | `npm run db:generate` | Generate SQL migrations from `src/db/schema.ts` |
 | `npm run db:migrate:local` / `db:migrate:remote` | Apply migrations to D1 |
+| `npm run admin:create -- --email … --name … --role … --local\|--remote` | Create or reset an admin account |
 
 ## Layout
 

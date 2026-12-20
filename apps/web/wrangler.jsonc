@@ -12,8 +12,20 @@
   // www.nepalonlinesewa.com.np is attached later, after owner sign-off.
   "workers_dev": true,
   "preview_urls": true,
-  "vars": { "SITE_URL": "https://www.nepalonlinesewa.com.np" }
-  // D1 (DB), KV (CACHE) and R2 (MEDIA, DOCUMENTS) bindings are added with the
-  // admin panel and customer portal, which are the first features that use them.
-  // See README "First deployment" for creating them.
+  "vars": { "SITE_URL": "https://www.nepalonlinesewa.com.np" },
+  // D1 database for order tracking and the admin panel. Create it once with
+  //   npx wrangler d1 create nepalonlinesewa
+  // and paste the printed database_id below (an ID is not a secret).
+  // Local dev (`npm run dev`, `db:migrate:local`) works with the placeholder.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nepalonlinesewa",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ]
+  // Secrets (set with `npx wrangler secret put NAME`, never committed):
+  //   IP_HASH_SALT  random string used to hash client IPs for rate limiting and logs.
+  // KV (CACHE) and R2 (MEDIA, DOCUMENTS) are added with the features that use them.
 }

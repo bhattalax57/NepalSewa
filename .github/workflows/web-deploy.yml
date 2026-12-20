@@ -41,6 +41,8 @@ jobs:
           fi
       - run: npm ci
       - run: npm test
+      - name: Apply D1 migrations
+        run: npx wrangler d1 migrations apply nepalonlinesewa --remote
       - name: Build and deploy
         id: deploy
         run: |
@@ -54,7 +56,7 @@ jobs:
           URL: ${{ steps.deploy.outputs.url }}
         run: |
           test -n "$URL" || { echo "::error::No workers.dev URL found in deploy output"; exit 1; }
-          for path in / /services /services/police-clearance /ne /contact /sitemap.xml; do
+          for path in / /services /services/police-clearance /ne /contact /sitemap.xml /order /track-order /ne/track-order /admin/login; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$URL$path")
             echo "$path -> $code"
             test "$code" = "200" || exit 1
@@ -62,3 +64,9 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/services/not-a-service")
           echo "/services/not-a-service -> $code"
           test "$code" = "404"
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/api/track?code=NOS-2000-00000000")
+          echo "/api/track (unknown code) -> $code"
+          test "$code" = "404"
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/api/admin/orders")
+          echo "/api/admin/orders (no session) -> $code"
+          test "$code" = "401"

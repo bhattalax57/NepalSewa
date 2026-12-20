@@ -32,6 +32,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const nav = [
     { label: d.nav.home, href: href(lang, "/") },
     { label: d.nav.services, href: href(lang, "/services") },
+    { label: d.nav.track, href: href(lang, "/track-order") },
     { label: d.nav.about, href: href(lang, "/about") },
     { label: d.nav.contact, href: href(lang, "/contact") },
   ];

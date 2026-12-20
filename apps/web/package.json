@@ -13,7 +13,8 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply nepalonlinesewa --local",
-    "db:migrate:remote": "wrangler d1 migrations apply nepalonlinesewa --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply nepalonlinesewa --remote",
+    "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.21.2",

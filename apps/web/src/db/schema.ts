@@ -20,6 +20,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import { ORDER_STATUS } from "../lib/orders";
 
 const now = sql`(unixepoch())`;
 const timestamps = {
@@ -493,4 +494,121 @@ export const analyticsDaily = sqliteTable(
     count: integer("count").notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.day, t.metric, t.dimension] })],
+);
+
+// ---------------------------------------------------------------- order tracking
+// Service orders created by customers (public form) or by staff (admin panel).
+// Customers follow progress with an unguessable tracking code; personal details
+// never leave the admin API.
+
+export { ORDER_STATUS, type OrderStatus } from "../lib/orders";
+
+export const ADMIN_ROLES = ["super_admin", "admin", "staff"] as const;
+export type AdminRole = (typeof ADMIN_ROLES)[number];
+
+export const adminUsers = sqliteTable(
+  "admin_users",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    email: text("email").notNull(),
+    fullName: text("full_name").notNull(),
+    /** "pbkdf2-sha256$<iterations>$<saltB64>$<hashB64>" */
+    passwordHash: text("password_hash").notNull(),
+    role: text("role", { enum: ADMIN_ROLES }).notNull().default("staff"),
+    failedLogins: integer("failed_logins").notNull().default(0),
+    lockedUntil: integer("locked_until"),
+    lastLoginAt: integer("last_login_at"),
+    disabledAt: integer("disabled_at"),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex("admin_users_email_uq").on(t.email)],
+);
+
+export const adminSessions = sqliteTable(
+  "admin_sessions",
+  {
+    /** SHA-256 of the session token; the raw token only lives in the HttpOnly cookie. */
+    idHash: text("id_hash").primaryKey(),
+    adminId: integer("admin_id").notNull().references(() => adminUsers.id, { onDelete: "cascade" }),
+    expiresAt: integer("expires_at").notNull(),
+    ipHash: text("ip_hash"),
+    userAgent: text("user_agent"),
+    createdAt: integer("created_at").notNull().default(now),
+  },
+  (t) => [index("admin_sessions_admin_idx").on(t.adminId), index("admin_sessions_expires_idx").on(t.expiresAt)],
+);
+
+export const customers = sqliteTable(
+  "customers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    fullName: text("full_name").notNull(),
+    /** Digits only, with country code, e.g. 9779812345678. */
+    phone: text("phone").notNull(),
+    email: text("email"),
+    address: text("address"),
+    ...timestamps,
+  },
+  (t) => [index("customers_phone_idx").on(t.phone), index("customers_name_idx").on(t.fullName)],
+);
+
+export const serviceOrders = sqliteTable(
+  "service_orders",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    /** Public tracking code, NOS-YYYY-XXXXXXXX (Crockford base32, 40 random bits). */
+    trackingCode: text("tracking_code").notNull(),
+    customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "restrict" }),
+    /** Catalogue slug (or "other"); name snapshots keep history readable if the catalogue changes. */
+    serviceSlug: text("service_slug").notNull(),
+    serviceNameEn: text("service_name_en").notNull(),
+    serviceNameNe: text("service_name_ne"),
+    status: text("status", { enum: ORDER_STATUS }).notNull().default("received"),
+    /** Shown to the customer on /track-order. */
+    publicRemark: text("public_remark"),
+    /** Staff only. Never returned by public APIs. */
+    internalNotes: text("internal_notes"),
+    /** What the customer wrote when ordering. Staff only. */
+    customerMessage: text("customer_message"),
+    /** Unix seconds; shown to the customer only when set. */
+    estimatedCompletionAt: integer("estimated_completion_at"),
+    source: text("source", { enum: ["website", "admin"] }).notNull().default("website"),
+    assignedTo: integer("assigned_to").references(() => adminUsers.id, { onDelete: "set null" }),
+    createdBy: integer("created_by").references(() => adminUsers.id, { onDelete: "set null" }),
+    completedAt: integer("completed_at"),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex("service_orders_tracking_code_uq").on(t.trackingCode),
+    index("service_orders_customer_idx").on(t.customerId),
+    index("service_orders_status_idx").on(t.status),
+    index("service_orders_service_idx").on(t.serviceSlug),
+    index("service_orders_created_idx").on(t.createdAt),
+    index("service_orders_assigned_idx").on(t.assignedTo),
+  ],
+);
+
+export const orderStatusHistory = sqliteTable(
+  "order_status_history",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    orderId: integer("order_id").notNull().references(() => serviceOrders.id, { onDelete: "cascade" }),
+    fromStatus: text("from_status", { enum: ORDER_STATUS }),
+    toStatus: text("to_status", { enum: ORDER_STATUS }).notNull(),
+    publicRemark: text("public_remark"),
+    changedBy: integer("changed_by").references(() => adminUsers.id, { onDelete: "set null" }),
+    createdAt: integer("created_at").notNull().default(now),
+  },
+  (t) => [index("order_status_history_order_idx").on(t.orderId, t.createdAt)],
+);
+
+/** Fixed-window counters for rate limiting (public tracking, order form, admin login). */
+export const rateLimits = sqliteTable(
+  "rate_limits",
+  {
+    key: text("key").notNull(),
+    windowStart: integer("window_start").notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.windowStart] })],
 );

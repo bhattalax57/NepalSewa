@@ -1,6 +1,23 @@
 {
-  "nav": { "home": "Home", "services": "Services", "about": "About", "contact": "Contact", "menu": "Menu", "language": "नेपाली" },
-  "cta": { "explore": "Explore Services", "whatsapp": "WhatsApp Us", "getService": "Get this service", "details": "View details", "call": "Call us", "email": "Email us", "maps": "Open in Google Maps" },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "नेपाली",
+    "track": "Track Order"
+  },
+  "cta": {
+    "explore": "Explore Services",
+    "whatsapp": "WhatsApp Us",
+    "getService": "Get this service",
+    "details": "View details",
+    "call": "Call us",
+    "email": "Email us",
+    "maps": "Open in Google Maps",
+    "orderOnline": "Order online"
+  },
   "home": {
     "heroTitle": "Trusted Digital Service Platform in Nepal",
     "heroText": "Streamline your official documentation, visa processing, and government services with our reliable digital platform. Fast, secure, and convenient solutions from anywhere.",
@@ -9,17 +26,41 @@
     "featuredText": "Comprehensive online services for all your documentation and official needs in Nepal.",
     "howTitle": "How it works",
     "how": [
-      { "title": "Tell us what you need", "text": "Message us on WhatsApp, call, or visit the office in Bharatpur." },
-      { "title": "Share your documents", "text": "We confirm the exact documents and costs for your case before we start." },
-      { "title": "We process it", "text": "Our team prepares and submits your application and keeps you updated." },
-      { "title": "Receive the result", "text": "Collect your document at the office or receive it digitally where possible." }
+      {
+        "title": "Tell us what you need",
+        "text": "Message us on WhatsApp, call, or visit the office in Bharatpur."
+      },
+      {
+        "title": "Share your documents",
+        "text": "We confirm the exact documents and costs for your case before we start."
+      },
+      {
+        "title": "We process it",
+        "text": "Our team prepares and submits your application and keeps you updated."
+      },
+      {
+        "title": "Receive the result",
+        "text": "Collect your document at the office or receive it digitally where possible."
+      }
     ],
     "whyTitle": "Why choose Nepal Online Sewa",
     "why": [
-      { "title": "One place for many services", "text": "Government, visa, CV and travel paperwork handled by one team." },
-      { "title": "Clear costs", "text": "Government fees and our service charge are shown separately." },
-      { "title": "Local office", "text": "Visit us at Bharatpur-10, Chitwan, or work with us remotely." },
-      { "title": "Bilingual help", "text": "Support in Nepali and English." }
+      {
+        "title": "One place for many services",
+        "text": "Government, visa, CV and travel paperwork handled by one team."
+      },
+      {
+        "title": "Clear costs",
+        "text": "Government fees and our service charge are shown separately."
+      },
+      {
+        "title": "Local office",
+        "text": "Visit us at Bharatpur-10, Chitwan, or work with us remotely."
+      },
+      {
+        "title": "Bilingual help",
+        "text": "Support in Nepali and English."
+      }
     ],
     "videoTitle": "Platform introduction",
     "videoText": "Watch how Nepal Online Sewa simplifies digital services in Nepal."
@@ -51,5 +92,57 @@
     "title": "About Nepal Online Sewa",
     "intro": "Nepal Online Sewa Pvt. Ltd. is a digital service platform based in Bharatpur, Chitwan, helping people with official documentation, visa processing, career documents and government services."
   },
-  "footer": { "quick": "Quick links", "top": "Top services", "rights": "All rights reserved." }
+  "footer": {
+    "quick": "Quick links",
+    "top": "Top services",
+    "rights": "All rights reserved."
+  },
+  "order": {
+    "title": "Order a service",
+    "intro": "Send us your details and we will contact you to confirm the documents and price before any work starts. You get a tracking code straight away.",
+    "name": "Full name",
+    "phone": "Mobile number",
+    "email": "Email (optional)",
+    "service": "Service",
+    "choose": "Choose a service",
+    "other": "Other / not sure",
+    "message": "What do you need? (optional)",
+    "messageHint": "Do not include passport, citizenship or bank numbers here.",
+    "submit": "Place order",
+    "sending": "Sending…",
+    "successTitle": "Order received",
+    "successText": "Save this tracking code. You can check progress any time on the Track Order page.",
+    "yourCode": "Your tracking code",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "trackNow": "Track this order",
+    "whatsappNote": "Send the code to us on WhatsApp",
+    "another": "Place another order",
+    "errInvalid": "Please check the highlighted fields.",
+    "errRate": "Too many orders from this connection. Please try again later or message us on WhatsApp.",
+    "errServer": "Something went wrong. Please try again or message us on WhatsApp."
+  },
+  "track": {
+    "title": "Track your order",
+    "intro": "Enter the tracking code you received when you placed your order, for example NOS-2026-7K3M9QXA.",
+    "label": "Tracking code",
+    "button": "Track Order",
+    "checking": "Checking…",
+    "service": "Service",
+    "ordered": "Order date",
+    "updated": "Last updated",
+    "status": "Current status",
+    "estimated": "Estimated completion",
+    "remark": "Message from our team",
+    "progress": "Progress",
+    "history": "Status history",
+    "notFound": "We could not find an order with this code. Please check the code and try again.",
+    "invalid": "That does not look like a tracking code. It should look like NOS-2026-7K3M9QXA.",
+    "rate": "Too many lookups from this connection. Please wait a few minutes and try again.",
+    "error": "Something went wrong. Please try again.",
+    "completed": "Your order is complete. Thank you for choosing Nepal Online Sewa.",
+    "stopped": "This order is closed. Contact us on WhatsApp if you have questions.",
+    "paused": "Action needed",
+    "help": "Questions about your order? Message us on WhatsApp with your tracking code."
+  }
 }

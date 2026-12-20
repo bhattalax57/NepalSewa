@@ -88,6 +88,9 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           <a href={whatsappLink(s.whatsappText)} target="_blank" rel="noopener" className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-semibold text-white hover:bg-[#1da851]">
             <WhatsAppGlyph /> {d.cta.getService}
           </a>
+          <Link href={`${href(lang, "/order")}?service=${s.slug}`} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700">
+            {d.cta.orderOnline}
+          </Link>
           <a href={`tel:${siteSettings.phoneE164}`} className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 font-semibold text-navy-800 hover:border-purple-600">
             <Icon name="phone" /> {d.cta.call}
           </a>
