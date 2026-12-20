@@ -54,7 +54,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <h2 className="sr-only">{d.contact.office}</h2>
           <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200">
             <iframe title={d.contact.office} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              src={`https://www.google.com/maps?q=${encodeURIComponent("Bharatpur-10, Chitwan, Nepal")}&output=embed`} />
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1487669.5291291024!2d83.35594132326636!3d27.923957568672215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3994fb0064538fb1%3A0x7489329489ae52f1!2sNepal%20Online%20Sewa%20Pvt.Ltd.!5e1!3m2!1sen!2snp!4v1797786368401!5m2!1sen!2snp" />
           </div>
           <a href={s.mapsUrl} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-purple-600">{d.cta.maps} <Icon name="arrow" className="h-4 w-4" /></a>
         </div>
